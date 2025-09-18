@@ -1,0 +1,12 @@
+severity: low
+fail_on: high
+rules:
+  - rules/builtin
+allow:
+  - sha256: 8d2c5b...          # known-good vendor build
+  - path: ext/imagick.so
+scan:
+  include: ["ext/**", "/usr/lib/php/**"]
+  exclude: ["**/*.dbg", "**/*.pdb"]
+signing:
+  authenticode: true
